@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: aegix-backend-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: AEGIX_ENV
+        value: production
+      - key: AEGIX_ENABLE_DEMO_SEED
+        value: "true"
+      - key: HINDSIGHT_BANK_ID
+        value: aegix-threat-intelligence
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: AEGIX_CORS_ORIGINS
+        value: https://aegix-cyber-threat-intelligence.vercel.app
+      - key: HINDSIGHT_BASE_URL
+        sync: false
+      - key: HINDSIGHT_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
