@@ -18,7 +18,9 @@ backend/.env
 frontend/.env.local
 frontend/.env.production.local
 
-# Local Database & Uploads
+# Local Database, Uploads & Deploy Metadata
+.vercel/
+frontend/.vercel/
 backend/*.db
 backend/*.sqlite
 backend/*.sqlite3
